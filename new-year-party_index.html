@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#160f3d">
+    <meta name="description" content="A little invitation to celebrate the New Year together.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A5%82%3C/text%3E%3C/svg%3E">
+    <title>You're Invited! ✨ New Year Party</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        --ink: #fff8ff;
+        --pink: #ff8fcf;
+        --lavender: #d4b8ff;
+        --gold: #ffe59a;
+      }
+
+      * { box-sizing: border-box; }
+
+      html, body { min-width: 320px; min-height: 100%; }
+
+      body {
+        min-height: 100vh;
+        min-height: 100svh;
+        margin: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        display: grid;
+        place-items: center;
+        padding: 28px 18px;
+        color: var(--ink);
+        background:
+          radial-gradient(ellipse at 14% 12%, rgba(143, 63, 206, .43), transparent 38%),
+          radial-gradient(ellipse at 88% 83%, rgba(185, 51, 142, .27), transparent 35%),
+          linear-gradient(145deg, #17103d 0%, #27114d 48%, #101b48 100%);
+        isolation: isolate;
+      }
+
+      #fireworks {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+
+      .stars {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        opacity: .6;
+        background-image:
+          radial-gradient(1px 1px at 12% 25%, #fff 98%, transparent),
+          radial-gradient(1.5px 1.5px at 84% 17%, #ffe6a4 98%, transparent),
+          radial-gradient(1px 1px at 67% 78%, #fff 98%, transparent),
+          radial-gradient(1px 1px at 27% 82%, #ffc7ed 98%, transparent),
+          radial-gradient(1.5px 1.5px at 91% 57%, #fff 98%, transparent),
+          radial-gradient(1px 1px at 42% 13%, #e7d3ff 98%, transparent);
+      }
+
+      .floaties {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .floaty {
+        position: absolute;
+        bottom: -60px;
+        opacity: 0;
+        font-size: clamp(18px, 3vw, 30px);
+        animation: drift-up linear infinite;
+        filter: drop-shadow(0 0 12px rgba(255, 143, 207, .35));
+      }
+
+      .floaty:nth-child(1) { left: 8%; animation-duration: 13s; animation-delay: -7s; }
+      .floaty:nth-child(2) { left: 23%; animation-duration: 16s; animation-delay: -2s; font-size: 20px; }
+      .floaty:nth-child(3) { left: 78%; animation-duration: 14s; animation-delay: -9s; }
+      .floaty:nth-child(4) { left: 92%; animation-duration: 17s; animation-delay: -4s; font-size: 22px; }
+      .floaty:nth-child(5) { left: 58%; animation-duration: 18s; animation-delay: -12s; font-size: 19px; }
+      .floaty:nth-child(6) { left: 39%; animation-duration: 15s; animation-delay: -5s; }
+
+      @keyframes drift-up {
+        0% { transform: translate3d(0, 0, 0) rotate(-12deg); opacity: 0; }
+        12% { opacity: .8; }
+        85% { opacity: .55; }
+        100% { transform: translate3d(38px, -110vh, 0) rotate(24deg); opacity: 0; }
+      }
+
+      .invite {
+        position: relative;
+        width: min(100%, 620px);
+        padding: clamp(34px, 7vw, 62px) clamp(22px, 7vw, 62px) 42px;
+        overflow: hidden;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, .22);
+        border-radius: 32px;
+        background:
+          linear-gradient(135deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .055)),
+          rgba(27, 16, 62, .68);
+        box-shadow:
+          0 26px 90px rgba(3, 5, 28, .42),
+          inset 0 1px 0 rgba(255, 255, 255, .2),
+          0 0 65px rgba(202, 111, 255, .16);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        animation: card-arrive 850ms cubic-bezier(.2,.8,.2,1) both;
+      }
+
+      .invite::before, .invite::after {
+        content: "✦";
+        position: absolute;
+        color: var(--gold);
+        text-shadow: 0 0 15px rgba(255, 229, 154, .7);
+        animation: twinkle 2.4s ease-in-out infinite alternate;
+      }
+
+      .invite::before { top: 24px; left: 28px; font-size: 20px; }
+      .invite::after { right: 28px; bottom: 24px; font-size: 15px; animation-delay: .7s; }
+
+      @keyframes card-arrive {
+        from { opacity: 0; transform: translateY(20px) scale(.97); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+
+      @keyframes twinkle {
+        from { opacity: .45; transform: scale(.8) rotate(-12deg); }
+        to { opacity: 1; transform: scale(1.15) rotate(12deg); }
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0 0 15px;
+        color: #ffe4ab;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: .22em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before, .eyebrow::after {
+        content: "";
+        width: 20px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, currentColor);
+      }
+
+      .eyebrow::after { transform: rotate(180deg); }
+
+      .party-mark {
+        display: grid;
+        place-items: center;
+        width: 92px;
+        height: 92px;
+        margin: 0 auto 20px;
+        border: 1px solid rgba(255, 226, 167, .45);
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, #ffb7df, #a855c8 53%, #4e38a2);
+        box-shadow: 0 0 35px rgba(255, 143, 207, .3), inset 0 2px 12px rgba(255, 255, 255, .3);
+        font-size: 43px;
+        animation: bob 3.2s ease-in-out infinite;
+      }
+
+      @keyframes bob { 50% { transform: translateY(-6px) rotate(4deg); } }
+
+      h1 {
+        margin: 0 auto 13px;
+        max-width: 500px;
+        font-size: clamp(30px, 6vw, 48px);
+        line-height: 1.12;
+        letter-spacing: -.045em;
+        text-wrap: balance;
+        text-shadow: 0 4px 24px rgba(255, 143, 207, .22);
+      }
+
+      h1 .accent {
+        color: #ffb1dc;
+        background: linear-gradient(100deg, #ffc3e6, #ff90cb 55%, #d2adff);
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .subtitle {
+        margin: 0;
+        color: rgba(255, 246, 255, .77);
+        font-size: 15px;
+        line-height: 1.7;
+      }
+
+      .date-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin: 22px 0 29px;
+        padding: 10px 17px;
+        color: #fff0c8;
+        border: 1px solid rgba(255, 229, 154, .32);
+        border-radius: 999px;
+        background: rgba(255, 229, 154, .09);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: .04em;
+      }
+
+      .buttons {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        min-height: 58px;
+        margin: 18px 0;
+      }
+
+      button {
+        min-height: 54px;
+        padding: 0 25px;
+        border: 0;
+        border-radius: 999px;
+        color: #fff;
+        font: inherit;
+        font-size: 15px;
+        font-weight: 800;
+        letter-spacing: .02em;
+        cursor: pointer;
+        touch-action: manipulation;
+        transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+      }
+
+      button:focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: 4px;
+      }
+
+      .yes-button {
+        position: relative;
+        z-index: 1;
+        color: #53204f;
+        background: linear-gradient(135deg, #ffe5a7, #ffabd7 58%, #e1b5ff);
+        box-shadow: 0 8px 26px rgba(255, 143, 207, .3), inset 0 1px 1px rgba(255, 255, 255, .8);
+      }
+
+      .yes-button:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 12px 32px rgba(255, 143, 207, .43); }
+      .yes-button:active { transform: scale(.97); }
+
+      .no-slot {
+        position: relative;
+        width: 132px;
+        height: 54px;
+      }
+
+      .no-button {
+        position: absolute;
+        inset: 0;
+        width: 132px;
+        padding: 0 18px;
+        border: 1px solid rgba(255, 255, 255, .23);
+        background: rgba(255, 255, 255, .12);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        transition: left 240ms cubic-bezier(.2,.8,.2,1), top 240ms cubic-bezier(.2,.8,.2,1), transform 180ms ease;
+      }
+
+      .no-button:hover { filter: brightness(1.2); }
+      .no-button.escaped {
+        position: fixed;
+        inset: auto;
+        z-index: 5;
+        transition: left 260ms cubic-bezier(.2,.8,.2,1), top 260ms cubic-bezier(.2,.8,.2,1);
+      }
+
+      .reply {
+        min-height: 30px;
+        margin: 20px 0 0;
+        color: #ffe7f5;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1.5;
+      }
+
+      .reply.show {
+        animation: reply-pop 500ms cubic-bezier(.2,1.4,.4,1) both;
+        text-shadow: 0 0 20px rgba(255, 143, 207, .55);
+      }
+
+      @keyframes reply-pop {
+        from { opacity: 0; transform: scale(.85); }
+        to { opacity: 1; transform: scale(1); }
+      }
+
+      .tiny-note {
+        margin: 18px 0 0;
+        color: rgba(255, 246, 255, .52);
+        font-size: 11px;
+        letter-spacing: .06em;
+      }
+
+      .confetti {
+        position: fixed;
+        z-index: 4;
+        top: -20px;
+        width: 8px;
+        height: 12px;
+        pointer-events: none;
+        animation: confetti-fall 2.8s ease-in forwards;
+      }
+
+      @keyframes confetti-fall {
+        to { transform: translate3d(var(--drift), 110vh, 0) rotate(760deg); opacity: 0; }
+      }
+
+      @media (max-width: 480px) {
+        body { padding: 18px 14px; }
+        .invite { border-radius: 26px; padding-top: 40px; padding-bottom: 32px; }
+        .party-mark { width: 78px; height: 78px; font-size: 37px; margin-bottom: 17px; }
+        .subtitle { font-size: 14px; }
+        .date-pill { margin: 19px 0 24px; }
+        .buttons { gap: 9px; }
+        .yes-button { padding: 0 20px; }
+        .no-slot, .no-button { width: 120px; }
+        .no-button { padding: 0 13px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="fireworks" aria-hidden="true"></canvas>
+    <div class="stars" aria-hidden="true"></div>
+    <div class="floaties" aria-hidden="true">
+      <span class="floaty">💖</span><span class="floaty">✨</span><span class="floaty">💕</span>
+      <span class="floaty">🎊</span><span class="floaty">💗</span><span class="floaty">🥂</span>
+    </div>
+
+    <main class="invite">
+      <p class="eyebrow">A little midnight magic</p>
+      <div class="party-mark" aria-hidden="true">🥂</div>
+      <h1>Will you come to the <span class="accent">New Year Party</span> on 31st December? 🎉❤️</h1>
+      <div class="buttons" aria-label="Your reply">
+        <button class="yes-button" id="yesButton" type="button">YES 🎊</button>
+        <span class="no-slot" aria-hidden="true">
+          <button class="no-button" id="noButton" type="button" aria-label="No, but try to catch me">NO 🙈</button>
+        </span>
+      </div>
+      <p class="subtitle">One more year, one more reason to celebrate<br> with my favorite people. ✨</p>
+      <div class="date-pill"><span aria-hidden="true">📅</span> 31ST DECEMBER <span aria-hidden="true">·</span> MIDNIGHT</div>
+      <p class="reply" id="reply" role="status" aria-live="polite"></p>
+      <p class="tiny-note">Dress code: sparkle a little extra ✨</p>
+    </main>
+
+    <script>
+      (() => {
+        const noButton = document.querySelector("#noButton");
+        const yesButton = document.querySelector("#yesButton");
+        const reply = document.querySelector("#reply");
+        const canvas = document.querySelector("#fireworks");
+        const context = canvas.getContext("2d");
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let lastPointer = null;
+        let lastDodge = 0;
+        let particles = [];
+        let rockets = [];
+        let width = 0;
+        let height = 0;
+
+        function moveNoButton() {
+          const now = performance.now();
+          if (now - lastDodge < 300) return;
+          lastDodge = now;
+          noButton.classList.add("escaped");
+          const margin = 14;
+          const maxX = Math.max(margin, window.innerWidth - noButton.offsetWidth - margin);
+          const maxY = Math.max(margin, window.innerHeight - noButton.offsetHeight - margin);
+          const current = noButton.getBoundingClientRect();
+          let x = margin;
+          let y = margin;
+          for (let attempt = 0; attempt < 12; attempt++) {
+            x = margin + Math.random() * (maxX - margin);
+            y = margin + Math.random() * (maxY - margin);
+            const dx = x + current.width / 2 - (current.left + current.width / 2);
+            const dy = y + current.height / 2 - (current.top + current.height / 2);
+            if (Math.hypot(dx, dy) > 160) break;
+          }
+          noButton.style.left = `${x}px`;
+          noButton.style.top = `${y}px`;
+        }
+
+        function pointerIsApproaching(event) {
+          const box = noButton.getBoundingClientRect();
+          const centerX = box.left + box.width / 2;
+          const centerY = box.top + box.height / 2;
+          const distance = Math.hypot(event.clientX - centerX, event.clientY - centerY);
+          if (distance < 105) {
+            const previousDistance = lastPointer
+              ? Math.hypot(lastPointer.x - centerX, lastPointer.y - centerY)
+              : Infinity;
+            if (distance < previousDistance || distance < 45) moveNoButton();
+          }
+          lastPointer = { x: event.clientX, y: event.clientY };
+        }
+
+        document.addEventListener("pointermove", (event) => {
+          if (event.pointerType === "mouse") pointerIsApproaching(event);
+        }, { passive: true });
+
+        noButton.addEventListener("pointerenter", (event) => {
+          if (event.pointerType === "mouse") moveNoButton();
+        });
+        noButton.addEventListener("pointerdown", (event) => {
+          if (event.pointerType === "touch" || event.pointerType === "pen") {
+            event.preventDefault();
+            moveNoButton();
+          }
+        });
+        noButton.addEventListener("click", (event) => {
+          event.preventDefault();
+          moveNoButton();
+        });
+
+        yesButton.addEventListener("click", () => {
+          reply.textContent = "YAYYYYY!! 🥳🎉 See you on 31st December! ❤️";
+          reply.classList.remove("show");
+          void reply.offsetWidth;
+          reply.classList.add("show");
+          celebrate();
+        });
+
+        function celebrate() {
+          const colors = ["#ff94d2", "#ffe394", "#c5a5ff", "#8ce8ff", "#ffffff"];
+          for (let i = 0; i < 72; i++) {
+            const bit = document.createElement("i");
+            bit.className = "confetti";
+            bit.style.left = `${Math.random() * 100}vw`;
+            bit.style.background = colors[Math.floor(Math.random() * colors.length)];
+            bit.style.borderRadius = Math.random() > .5 ? "50%" : "2px";
+            bit.style.setProperty("--drift", `${(Math.random() - .5) * 240}px`);
+            bit.style.animationDelay = `${Math.random() * .65}s`;
+            document.body.append(bit);
+            bit.addEventListener("animationend", () => bit.remove(), { once: true });
+          }
+        }
+
+        function resizeCanvas() {
+          const ratio = Math.min(window.devicePixelRatio || 1, 2);
+          width = window.innerWidth;
+          height = window.innerHeight;
+          canvas.width = width * ratio;
+          canvas.height = height * ratio;
+          context.setTransform(ratio, 0, 0, ratio, 0, 0);
+        }
+
+        function launchFirework() {
+          const x = width * (.12 + Math.random() * .76);
+          const y = height * (.08 + Math.random() * .48);
+          const hue = [285, 320, 45, 195, 260][Math.floor(Math.random() * 5)];
+          rockets.push({ x, y, age: 0, hue });
+        }
+
+        function burst(rocket) {
+          const count = 34 + Math.floor(Math.random() * 26);
+          for (let i = 0; i < count; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const speed = 0.8 + Math.random() * 3.2;
+            particles.push({
+              x: rocket.x, y: rocket.y,
+              vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+              life: 45 + Math.random() * 35, maxLife: 80,
+              hue: rocket.hue, size: 1 + Math.random() * 2.1
+            });
+          }
+        }
+
+        function animateFireworks() {
+          context.clearRect(0, 0, width, height);
+          if (Math.random() < .025) launchFirework();
+          rockets.forEach((rocket) => { rocket.age++; if (rocket.age > 1) burst(rocket); });
+          rockets = [];
+          particles = particles.filter((particle) => particle.life > 0);
+          particles.forEach((particle) => {
+            particle.x += particle.vx;
+            particle.y += particle.vy;
+            particle.vy += .018;
+            particle.vx *= .985;
+            particle.vy *= .985;
+            particle.life--;
+            context.globalAlpha = Math.max(0, particle.life / particle.maxLife);
+            context.fillStyle = `hsl(${particle.hue} 100% 75%)`;
+            context.shadowBlur = 12;
+            context.shadowColor = context.fillStyle;
+            context.beginPath();
+            context.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+            context.fill();
+          });
+          context.globalAlpha = 1;
+          context.shadowBlur = 0;
+          if (!reduceMotion) requestAnimationFrame(animateFireworks);
+        }
+
+        resizeCanvas();
+        window.addEventListener("resize", resizeCanvas, { passive: true });
+        if (!reduceMotion) {
+          launchFirework();
+          animateFireworks();
+          window.setInterval(launchFirework, 1500);
+        }
+      })();
+    </script>
+  </body>
+</html>
